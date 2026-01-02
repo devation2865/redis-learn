@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: redistest
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      # password:  <-- 如果你有設密碼，要在這裡填
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8   # 連線池最大連接數
+          max-idle: 8     # 最大空閒連接
+          min-idle: 0     # 最小空閒連接
+          max-wait: -1ms  # 連線池滿了之後等待時間，-1代表無限等待
+
+  # 本地緩存 Caffeine 設定 (之後會用到)
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=60s
